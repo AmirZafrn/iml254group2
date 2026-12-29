@@ -51,3 +51,11 @@ h2.bag-title{font:300 32px 'Open Sans Condensed',Arial Narrow,sans-serif}
 .summary li .x{float:right}
 .summary .btn{display:block;text-align:center}
 @media(max-width:800px){.bag-page{grid-template-columns:1fr}.bag-row{gap:10px}}
+.slide{position:relative}
+.slide button{position:absolute;top:50%;width:44px;height:44px;border:0;border-radius:50%;background:#f7ece7;cursor:pointer}
+.slide .prev{left:10px}
+.slide .next{right:10px}
+.drop{position:relative}
+.drop ul{display:none;position:absolute;top:100%;left:0;margin:0;padding:10px 20px;background:#f7ece7;border-radius:16px;z-index:10}
+.drop:hover ul,.drop:focus-within ul{display:block}
+#q{width:100%;max-width:420px}
