@@ -37,3 +37,18 @@ if (big) {
     wrap.appendChild(b);
   });
 }
+if (big) {
+  var start = null;
+  big.draggable = false;
+  big.style.touchAction = 'pan-y';
+  big.style.cursor = 'grab';
+  big.onpointerdown = function (e) { start = e.clientX; big.setPointerCapture(e.pointerId); };
+  big.onpointerup = function (e) {
+    if (start === null) return;
+    var move = e.clientX - start;
+    start = null;
+    if (Math.abs(move) < 40) return;
+    at = (at + (move < 0 ? 1 : -1) + pics.length) % pics.length;
+    big.src = pics[at];
+  };
+}
