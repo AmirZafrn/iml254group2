@@ -21,3 +21,19 @@ if(i<4&&fit=='Loose')i=Math.min(i+1,3);
 id('result').innerHTML=i>3?'Your measurements are above our size chart. Please contact us.':'Recommended size: <strong>'+names[i]+'</strong> ('+fit+' fit)';return false;};
 all('form.check').forEach(function(f){f.onsubmit=function(){var bad=all('form.check input[type=text],form.check input[type=password],textarea').some(function(e){return !e.value.trim();});
 var m=f.elements.email.value;f.querySelector('.note').innerHTML=bad?'Please fill in every field.':m.indexOf('@')<1?'Please enter a valid email address.':'Thank you. This is a demo form, so nothing was sent.';return false;};});
+var big = id('main');
+if (big) {
+  var pics = [big.getAttribute('src')].concat(all('.thumbs img').map(function (t) { return t.getAttribute('src'); }));
+  var at = 0, wrap = document.createElement('div');
+  wrap.className = 'slide';
+  big.parentNode.insertBefore(wrap, big);
+  wrap.appendChild(big);
+  [['prev', '&#10094;', -1], ['next', '&#10095;', 1]].forEach(function (a) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = a[0];
+    b.innerHTML = a[1];
+    b.onclick = function () { at = (at + a[2] + pics.length) % pics.length; big.src = pics[at]; };
+    wrap.appendChild(b);
+  });
+}
